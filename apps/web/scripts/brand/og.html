@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Newsreader;src:url(../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2);font-weight:200 800}
+@font-face{font-family:Newsreader;src:url(../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2);font-weight:200 800;font-style:italic}
+@font-face{font-family:Instrument Sans;src:url(../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+html,body{margin:0}
+body{width:1200px;height:630px;background:#F4EFE6;color:#14201C;font-family:"Instrument Sans";position:relative;overflow:hidden}
+.tide{position:absolute;right:-40px;top:60px;width:900px;height:330px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000)}
+.wrap{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}
+.wm{font-family:Newsreader;font-size:40px;font-weight:480;letter-spacing:-.012em;font-variation-settings:"opsz" 36}
+.wm em{font-weight:430;margin-left:-.02em}
+h1{font-family:Newsreader;font-weight:400;font-size:92px;line-height:.98;letter-spacing:-.03em;margin:0;font-variation-settings:"opsz" 72}
+h1 em{font-style:italic}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #DDD4C4;padding-top:22px;font-size:19px;color:#4D5A54}
+.k{display:flex;gap:14px;align-items:center;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:#4D5A54}
+.k i{display:block;width:36px;height:1px;background:#C59A4A}
+</style></head><body>
+<svg class="tide" viewBox="0 0 900 330" id="tide"></svg>
+<div class="wrap">
+  <div class="brand">
+    <svg width="52" height="52" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#14201C"/><circle cx="20" cy="20" r="17.2" fill="none" stroke="#C59A4A" stroke-opacity=".6" stroke-width=".6"/><path d="M8.5 17.5 A8.75 8.75 0 0 1 20 17.5 A8.75 8.75 0 0 0 31.5 17.5" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round"/><path d="M20 17.5 V30.5" stroke="#F4EFE6" stroke-width="2.6" stroke-linecap="round"/><circle cx="28.6" cy="10.6" r="1.65" fill="#C59A4A"/></svg>
+    <span class="wm">Trading<em>Wave</em></span>
+  </div>
+  <div>
+    <div class="k"><i></i>NSE · BSE · MCX · and the world</div>
+    <h1 style="margin-top:26px">The market, as it is.<br><em>Practise before it costs you.</em></h1>
+  </div>
+  <div class="foot"><span>Market data with sources · Backtesting · Paper trading</span><span>Live orders locked pending approval</span></div>
+</div>
+<script>
+const s=document.getElementById('tide');let h='';
+for(let k=0;k<9;k++){const base=30+k*30,amp=9+k*2.2,ph=k*.55;let d='';for(let x=0;x<=900;x+=10){const y=base+amp*Math.sin(2*Math.PI*x/600+ph)+4*Math.sin(2*Math.PI*x/200+k);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+h+=`<path d="${d}" fill="none" stroke="${k==5?'#C59A4A':'#14201C'}" stroke-opacity="${k==5?.75:.09}" stroke-width="${k==5?1.4:1}"/>`}
+s.innerHTML=h;
+</script>
+</body></html>
